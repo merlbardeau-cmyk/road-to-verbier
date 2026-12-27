@@ -155,7 +155,7 @@ const REST=(x='')=>({t:'rest',n:'Repos',x});
 const eqi=a=>eq[a]===2?1:0,mts=a=>CLUB[a]?MT[a][eqi(a)].map(m=>({d:new Date(`2027-${m[0]}T12:00`),h:m[1],home:!!m[2],o:m[3],c:m[4]})):[];
 const mAt=(a,w,i)=>mts(a).find(m=>+day0(m.d)===+date(w,i)),nextM=a=>mts(a).find(m=>day0(m.d)>=day0(new Date()));
 /* Écusson officiel servi par la FFF. Sans image, les initiales restent visibles. */
-const crest=(c,i,s=44)=>`<span class="cst" style="width:${s}px;height:${s}px;font-size:${s*.3}px"><b aria-hidden="true">${i}</b>${c?`<img src="https://cdn-transverse.azureedge.net/phlogos/BC${c}.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`,ini=n=>n.replace(/[^\p{L} ]/gu,' ').split(' ').filter(Boolean).slice(0,3).map(x=>x[0]).join('').toUpperCase();
+const crest=(c,i,s=44)=>`<span class="cst" style="width:${s}px;height:${s}px;font-size:${s*.3}px"><b aria-hidden="true">${i}</b>${c?`<img src="https://cdn-transverse.azureedge.net/phlogos/BC${c}.jpg" alt="" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">`:''}</span>`,ini=n=>n.replace(/[^\p{L} ]/gu,' ').split(' ').filter(Boolean).slice(0,3).map(x=>x[0]).join('').toUpperCase();
 const duel=(a,m,s=56)=>{const k=CLUB[a],e=eqi(a)?' 2':'',us=`<span>${crest(k.c,k.i,s)}<b>${k.s}${e}</b></span>`,th=`<span>${crest(m.c,ini(m.o),s)}<b>${m.o}</b></span>`;return`<span class="duel">${m.home?us:th}<span class="vs"><b class="num">${m.h}</b><small>${fmt(m.d,{weekday:'short',day:'numeric',month:'short'})}</small></span>${m.home?th:us}</span>`};
 const cache={};
 function days(a,w){return cache[a+w+eqi(a)]??=a==='merlin'?dM(w):dF(a,w)}
